@@ -1,14 +1,16 @@
 @import "tailwindcss";
 
 :root {
-  --background: #f8faf9;
-  --foreground: #1a1a1a;
-  --card-bg: #ffffff;
-  --card-border: #e8ece9;
+  --background: #121212;
+  --foreground: #f0f0f0;
+  --card-bg: #1e1e1e;
+  --card-border: #2a2a2a;
   --green: #22c55e;
-  --yellow: #f59e0b;
+  --green-bright: #4ade80;
+  --orange: #f97316;
   --red: #ef4444;
-  --muted: #94a3b8;
+  --muted: #737373;
+  --surface: #161616;
 }
 
 @theme inline {
@@ -17,9 +19,11 @@
   --color-card-bg: var(--card-bg);
   --color-card-border: var(--card-border);
   --color-green: var(--green);
-  --color-yellow: var(--yellow);
+  --color-green-bright: var(--green-bright);
+  --color-orange: var(--orange);
   --color-red: var(--red);
   --color-muted: var(--muted);
+  --color-surface: var(--surface);
   --font-sans: 'DM Sans', system-ui, sans-serif;
   --font-mono: 'DM Mono', monospace;
 }
@@ -31,14 +35,6 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-/* Custom scrollbar */
-::-webkit-scrollbar {
-  width: 4px;
-}
-::-webkit-scrollbar-track {
-  background: transparent;
-}
-::-webkit-scrollbar-thumb {
-  background: var(--card-border);
-  border-radius: 2px;
-}
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #333; border-radius: 2px; }
