@@ -250,9 +250,12 @@ export default function Home() {
     try {
       const res = await fetch(APPS_SCRIPT_URL);
       const data = await res.json();
-      if (data.records) setRecords(data.records);
+      if (Array.isArray(data.records)) {
+        setRecords(data.records);
+      } else if (Array.isArray(data)) {
+        setRecords(data);
+      }
     } catch (err) {
-      setError("Could not load data. Tap refresh to try again.");
       console.error("Fetch error:", err);
     } finally {
       setLoading(false);
