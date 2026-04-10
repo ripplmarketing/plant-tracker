@@ -248,7 +248,7 @@ export default function Home() {
 
   const fetchRecords = useCallback(async () => {
     try {
-      const res = await fetch(APPS_SCRIPT_URL);
+      const res = await fetch(APPS_SCRIPT_URL, { redirect: "follow" });
       const data = await res.json();
       if (Array.isArray(data.records)) {
         setRecords(data.records);
@@ -272,15 +272,16 @@ export default function Home() {
   const logWatering = async (plantName: string) => {
     setLoggingPlant(plantName);
     const date = todayISO();
+    // Optimistic update immediately
+    setRecords((prev) => [...prev, { plant: plantName, date }]);
     try {
       await fetch(APPS_SCRIPT_URL, {
         method: "POST",
+        mode: "no-cors",
         headers: { "Content-Type": "text/plain" },
         body: JSON.stringify({ plant: plantName, date }),
       });
-      setRecords((prev) => [...prev, { plant: plantName, date }]);
     } catch (err) {
-      setError("Could not save. Tap refresh to try again.");
       console.error("Post error:", err);
     } finally {
       setLoggingPlant(null);
